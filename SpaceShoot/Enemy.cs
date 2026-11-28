@@ -111,6 +111,9 @@ namespace SpaceShoot
             {
                 Visual.Opacity = 0.75;
             }
+
+            ChangeDirection();
+            lastDirectionChange = DateTime.Now;
         }
 
 
