@@ -278,6 +278,11 @@
             // Update all enemies
             for (int i = enemies.Count - 1; i >= 0; i--)
             {
+                if (enemies[i].Type == EnemyType.Fast)
+                {
+                    enemies[i].MoveTowards(player.X, player.Y);
+                }
+
                 enemies[i].Update(canvasWidth, canvasHeight);
 
                 AbsoluteLayout.SetLayoutBounds(
