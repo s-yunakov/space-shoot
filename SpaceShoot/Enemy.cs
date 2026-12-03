@@ -38,6 +38,8 @@ namespace SpaceShoot
         private Random random = new Random();
         private DateTime lastDirectionChange;
         private int directionChangeInterval = 2000; // Change direction every 2 seconds
+        private DateTime lastTargetUpdate;
+        private const int TargetUpdateInterval = 500;
 
 
         public Enemy(double x, double y)
@@ -168,6 +170,18 @@ namespace SpaceShoot
             {
                 velocityX = (dx / distance) * speed;
                 velocityY = (dy / distance) * speed;
+            }
+        }
+
+        public void UpdateChase(double targetX, double targetY)
+        {
+            if (Type != EnemyType.Fast)
+                return;
+
+            if ((DateTime.Now - lastTargetUpdate).TotalMilliseconds >= TargetUpdateInterval)
+            {
+                MoveTowards(targetX, targetY);
+                lastTargetUpdate = DateTime.Now;
             }
         }
     }
