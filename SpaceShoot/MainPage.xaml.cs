@@ -280,7 +280,7 @@
             {
                 if (enemies[i].Type == EnemyType.Fast)
                 {
-                    enemies[i].MoveTowards(player.X, player.Y);
+                    enemies[i].UpdateChase(player.X, player.Y);
                 }
 
                 enemies[i].Update(canvasWidth, canvasHeight);
