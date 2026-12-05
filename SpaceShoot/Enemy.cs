@@ -40,6 +40,13 @@ namespace SpaceShoot
         private int directionChangeInterval = 2000; // Change direction every 2 seconds
         private DateTime lastTargetUpdate;
         private const int TargetUpdateInterval = 500;
+        private DateTime lastDashTime;
+        private DateTime dashEndTime;
+        private bool isDashing;
+
+        private const int DashCooldown = 3000;
+        private const int DashDuration = 400;
+        private const double DashSpeedMultiplier = 2.5;
 
 
         public Enemy(double x, double y)
@@ -182,6 +189,41 @@ namespace SpaceShoot
             {
                 MoveTowards(targetX, targetY);
                 lastTargetUpdate = DateTime.Now;
+            }
+        }
+
+        public void UpdateDash()
+        {
+            if (Type != EnemyType.Fast)
+                return;
+
+            DateTime now = DateTime.Now;
+
+            // End the dash and restore normal speed
+            if (isDashing && now >= dashEndTime)
+            {
+                isDashing = false;
+
+                double currentSpeed = Math.Sqrt(
+                    velocityX * velocityX + velocityY * velocityY);
+
+                if (currentSpeed > 0)
+                {
+                    velocityX = velocityX / currentSpeed * speed;
+                    velocityY = velocityY / currentSpeed * speed;
+                }
+            }
+
+            // Start a new dash after cooldown
+            if (!isDashing &&
+                (now - lastDashTime).TotalMilliseconds >= DashCooldown)
+            {
+                isDashing = true;
+                lastDashTime = now;
+                dashEndTime = now.AddMilliseconds(DashDuration);
+
+                velocityX *= DashSpeedMultiplier;
+                velocityY *= DashSpeedMultiplier;
             }
         }
     }
