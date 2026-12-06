@@ -281,6 +281,7 @@
                 if (enemies[i].Type == EnemyType.Fast)
                 {
                     enemies[i].UpdateChase(player.X, player.Y);
+                    enemies[i].UpdateDash();
                 }
 
                 enemies[i].Update(canvasWidth, canvasHeight);
