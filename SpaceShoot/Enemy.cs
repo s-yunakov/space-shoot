@@ -20,6 +20,7 @@ namespace SpaceShoot
         public double Size { get; private set; } = 30;
         public Image Visual { get; private set; }
         public int Health { get; set; }
+        public bool IsDashing => isDashing;
         public int MaxHealth { get; private set; }
         public int ScoreValue { get; private set; }
 

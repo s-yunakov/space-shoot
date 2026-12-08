@@ -282,6 +282,17 @@
                 {
                     enemies[i].UpdateChase(player.X, player.Y);
                     enemies[i].UpdateDash();
+
+                    if (enemies[i].IsDashing)
+                    {
+                        enemies[i].Visual.Opacity = 1.0;
+                        enemies[i].Visual.Scale = 1.25;
+                    }
+                    else
+                    {
+                        enemies[i].Visual.Opacity = 0.75;
+                        enemies[i].Visual.Scale = 1.0;
+                    }
                 }
 
                 enemies[i].Update(canvasWidth, canvasHeight);
