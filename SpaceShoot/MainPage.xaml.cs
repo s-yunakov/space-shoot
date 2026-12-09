@@ -767,12 +767,14 @@
                         continue;
                     }
 
+                    bool isDashing = enemy.IsDashing;
+
                     var trail = new BoxView
                     {
-                        Color = Colors.LightBlue,
-                        WidthRequest = enemy.Size * 0.5,
-                        HeightRequest = 5,
-                        Opacity = 0.5,
+                        Color = isDashing ? Colors.DeepSkyBlue : Colors.LightBlue,
+                        WidthRequest = enemy.Size * (isDashing ? 1.0 : 0.5),
+                        HeightRequest = isDashing ? 9 : 5,
+                        Opacity = isDashing ? 0.9 : 0.5,
                         Rotation = 0,
                         InputTransparent = true,
                         ZIndex = -1
