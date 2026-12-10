@@ -782,13 +782,16 @@
 
                     GameCanvas.Children.Add(trail);
 
+                    double trailWidth = enemy.Size * (isDashing ? 1.0 : 0.5);
+                    double trailHeight = isDashing ? 9 : 5;
+
                     AbsoluteLayout.SetLayoutBounds(
                         trail,
                         new Rect(
-                            enemy.X - enemy.Size * 0.25,
+                            enemy.X - trailWidth / 2,
                             enemy.Y + enemy.Size * 0.35,
-                            enemy.Size * 0.5,
-                            5));
+                            trailWidth,
+                            trailHeight));
 
                     await trail.FadeTo(0, 250);
                     GameCanvas.Children.Remove(trail);
