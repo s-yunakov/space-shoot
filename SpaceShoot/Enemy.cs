@@ -21,6 +21,7 @@ namespace SpaceShoot
         public Image Visual { get; private set; }
         public int Health { get; set; }
         public bool IsDashing => isDashing;
+        public bool DashJustEnded { get; private set; }
         public int MaxHealth { get; private set; }
         public int ScoreValue { get; private set; }
 
@@ -198,12 +199,15 @@ namespace SpaceShoot
             if (Type != EnemyType.Fast)
                 return;
 
+            DashJustEnded = false;
+
             DateTime now = DateTime.Now;
 
             // End the dash and restore normal speed
             if (isDashing && now >= dashEndTime)
             {
                 isDashing = false;
+                DashJustEnded = true;
 
                 double currentSpeed = Math.Sqrt(
                     velocityX * velocityX + velocityY * velocityY);
