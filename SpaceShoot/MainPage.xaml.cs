@@ -283,6 +283,11 @@
                     enemies[i].UpdateChase(player.X, player.Y);
                     enemies[i].UpdateDash();
 
+                    if (enemies[i].DashJustEnded)
+                    {
+                        _ = AnimateDashEnd(enemies[i].Visual);
+                    }
+
                     if (enemies[i].IsDashing)
                     {
                         enemies[i].Visual.Opacity = 1.0;
@@ -724,6 +729,19 @@
             catch (Exception)
             {
                 // Ignore animation errors if the visual is removed.
+            }
+        }
+
+        private async Task AnimateDashEnd(View enemyVisual)
+        {
+            try
+            {
+                await enemyVisual.ScaleTo(1.5, 100);
+                await enemyVisual.ScaleTo(1.0, 150);
+            }
+            catch (Exception)
+            {
+                // Ignore animation errors if the enemy is removed.
             }
         }
 
