@@ -736,8 +736,46 @@
         {
             try
             {
-                await enemyVisual.ScaleTo(1.5, 100);
+                double centerX = AbsoluteLayout.GetLayoutBounds(enemyVisual).X
+                                 + enemyVisual.WidthRequest / 2;
+
+                double centerY = AbsoluteLayout.GetLayoutBounds(enemyVisual).Y
+                                 + enemyVisual.HeightRequest / 2;
+
+                double startSize = enemyVisual.WidthRequest;
+                double endSize = startSize * 2.5;
+
+                var shockwave = new BoxView
+                {
+                    Color = Colors.DeepSkyBlue,
+                    WidthRequest = startSize,
+                    HeightRequest = startSize,
+                    CornerRadius = (float)(startSize / 2),
+                    Opacity = 0.7,
+                    InputTransparent = true,
+                    ZIndex = -1
+                };
+
+                GameCanvas.Children.Add(shockwave);
+
+                AbsoluteLayout.SetLayoutBounds(
+                    shockwave,
+                    new Rect(
+                        centerX - startSize / 2,
+                        centerY - startSize / 2,
+                        startSize,
+                        startSize));
+
+                var waveAnimation = Task.WhenAll(
+                    shockwave.FadeTo(0, 300),
+                    shockwave.ScaleTo(2.5, 300),
+                    enemyVisual.ScaleTo(1.5, 100)
+                );
+
+                await waveAnimation;
                 await enemyVisual.ScaleTo(1.0, 150);
+
+                GameCanvas.Children.Remove(shockwave);
             }
             catch (Exception)
             {
