@@ -1,4 +1,6 @@
-﻿namespace SpaceShoot
+﻿using Microsoft.Maui.Controls.Shapes;
+
+namespace SpaceShoot
 {
     public partial class MainPage : ContentPage
     {
@@ -745,13 +747,18 @@
                 double startSize = enemyVisual.WidthRequest;
                 double endSize = startSize * 2.5;
 
-                var shockwave = new BoxView
+                var shockwave = new Border
                 {
-                    Color = Colors.DeepSkyBlue,
+                    Stroke = Colors.DeepSkyBlue,
+                    StrokeThickness = 3,
+                    BackgroundColor = Colors.Transparent,
                     WidthRequest = startSize,
                     HeightRequest = startSize,
-                    CornerRadius = (float)(startSize / 2),
-                    Opacity = 0.7,
+                    StrokeShape = new RoundRectangle
+                    {
+                        CornerRadius = (float)(startSize / 2)
+                    },
+                    Opacity = 0.9,
                     InputTransparent = true,
                     ZIndex = -1
                 };
