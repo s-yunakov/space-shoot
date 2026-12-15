@@ -774,9 +774,9 @@ namespace SpaceShoot
                         startSize));
 
                 var waveAnimation = Task.WhenAll(
-                    shockwave.FadeTo(0, 300),
-                    shockwave.ScaleTo(2.5, 300),
-                    enemyVisual.ScaleTo(1.5, 100)
+                    shockwave.FadeTo(0, 400, Easing.CubicOut),
+                    shockwave.ScaleTo(2.5, 400, Easing.CubicOut),
+                    enemyVisual.ScaleTo(1.5, 100, Easing.CubicOut)
                 );
 
                 await waveAnimation;
