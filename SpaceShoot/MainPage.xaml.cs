@@ -783,6 +783,41 @@ namespace SpaceShoot
                 await enemyVisual.ScaleTo(1.0, 150);
 
                 GameCanvas.Children.Remove(shockwave);
+
+                var secondShockwave = new Border
+                {
+                    Stroke = Colors.LightSkyBlue,
+                    StrokeThickness = 2,
+                    BackgroundColor = Colors.Transparent,
+                    WidthRequest = startSize,
+                    HeightRequest = startSize,
+                    StrokeShape = new RoundRectangle
+                    {
+                        CornerRadius = (float)(startSize / 2)
+                    },
+                    Opacity = 0.6,
+                    InputTransparent = true,
+                    ZIndex = -1
+                };
+
+                GameCanvas.Children.Add(secondShockwave);
+
+                AbsoluteLayout.SetLayoutBounds(
+                    secondShockwave,
+                    new Rect(
+                        centerX - startSize / 2,
+                        centerY - startSize / 2,
+                        startSize,
+                        startSize));
+
+                await Task.Delay(80);
+
+                await Task.WhenAll(
+                    secondShockwave.FadeTo(0, 400, Easing.CubicOut),
+                    secondShockwave.ScaleTo(2.5, 400, Easing.CubicOut)
+                );
+
+                GameCanvas.Children.Remove(secondShockwave);
             }
             catch (Exception)
             {
