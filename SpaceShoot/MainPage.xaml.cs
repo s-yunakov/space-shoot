@@ -779,10 +779,9 @@ namespace SpaceShoot
                     enemyVisual.ScaleTo(1.5, 100, Easing.CubicOut)
                 );
 
-                await waveAnimation;
-                await enemyVisual.ScaleTo(1.0, 150);
+                var firstAnimation = waveAnimation;
 
-                GameCanvas.Children.Remove(shockwave);
+                await enemyVisual.ScaleTo(1.0, 150);
 
                 var secondShockwave = new Border
                 {
@@ -812,11 +811,16 @@ namespace SpaceShoot
 
                 await Task.Delay(80);
 
-                await Task.WhenAll(
+                var secondAnimation = Task.WhenAll(
                     secondShockwave.FadeTo(0, 400, Easing.CubicOut),
                     secondShockwave.ScaleTo(2.5, 400, Easing.CubicOut)
                 );
 
+                await Task.WhenAll(firstAnimation, secondAnimation);
+
+                await enemyVisual.ScaleTo(1.0, 150);
+
+                GameCanvas.Children.Remove(shockwave);
                 GameCanvas.Children.Remove(secondShockwave);
             }
             catch (Exception)
