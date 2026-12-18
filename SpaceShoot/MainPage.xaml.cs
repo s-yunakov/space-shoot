@@ -6,6 +6,7 @@ namespace SpaceShoot
     {
         private Player player;
         private List<Enemy> enemies = new();
+        private Dictionary<Enemy, Border> fastEnemyGlows = new();
         private List<Bullet> bullets = new();
         private List<PowerUp> powerUps = new();
         private Dictionary<Enemy, BoxView> enemyHealthBars = new();
@@ -285,20 +286,36 @@ namespace SpaceShoot
                     enemies[i].UpdateChase(player.X, player.Y);
                     enemies[i].UpdateDash();
 
-                    if (enemies[i].DashJustEnded)
-                    {
-                        _ = AnimateDashEnd(enemies[i].Visual);
-                    }
-
                     if (enemies[i].IsDashing)
                     {
                         enemies[i].Visual.Opacity = 1.0;
                         enemies[i].Visual.Scale = 1.25;
+
+                        CreateFastEnemyGlow(enemies[i]);
+
+                        var glow = fastEnemyGlows[enemies[i]];
+                        var enemyBounds = AbsoluteLayout.GetLayoutBounds(enemies[i].Visual);
+
+                        double glowSize = enemies[i].Size * 1.8;
+
+                        AbsoluteLayout.SetLayoutBounds(
+                            glow,
+                            new Rect(
+                                enemyBounds.X + enemyBounds.Width / 2 - glowSize / 2,
+                                enemyBounds.Y + enemyBounds.Height / 2 - glowSize / 2,
+                                glowSize,
+                                glowSize));
                     }
                     else
                     {
                         enemies[i].Visual.Opacity = 0.75;
                         enemies[i].Visual.Scale = 1.0;
+
+                        if (fastEnemyGlows.TryGetValue(enemies[i], out var glow))
+                        {
+                            GameCanvas.Children.Remove(glow);
+                            fastEnemyGlows.Remove(enemies[i]);
+                        }
                     }
                 }
 
@@ -745,7 +762,6 @@ namespace SpaceShoot
                                  + enemyVisual.HeightRequest / 2;
 
                 double startSize = enemyVisual.WidthRequest;
-                double endSize = startSize * 2.5;
 
                 var shockwave = new Border
                 {
@@ -780,8 +796,6 @@ namespace SpaceShoot
                 );
 
                 var firstAnimation = waveAnimation;
-
-                await enemyVisual.ScaleTo(1.0, 150);
 
                 var secondShockwave = new Border
                 {
@@ -827,6 +841,31 @@ namespace SpaceShoot
             {
                 // Ignore animation errors if the enemy is removed.
             }
+        }
+
+        private void CreateFastEnemyGlow(Enemy enemy)
+        {
+            if (fastEnemyGlows.ContainsKey(enemy))
+                return;
+
+            var glow = new Border
+            {
+                Stroke = Colors.DeepSkyBlue,
+                StrokeThickness = 4,
+                BackgroundColor = Colors.Transparent,
+                WidthRequest = enemy.Size * 1.8,
+                HeightRequest = enemy.Size * 1.8,
+                StrokeShape = new RoundRectangle
+                {
+                    CornerRadius = (float)(enemy.Size * 0.9)
+                },
+                Opacity = 0.7,
+                InputTransparent = true,
+                ZIndex = -1
+            };
+
+            GameCanvas.Children.Add(glow);
+            fastEnemyGlows[enemy] = glow;
         }
 
         private async Task AnimateFastEnemy(View enemyVisual)
