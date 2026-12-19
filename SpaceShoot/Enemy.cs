@@ -46,9 +46,9 @@ namespace SpaceShoot
         private DateTime dashEndTime;
         private bool isDashing;
 
-        private const int DashCooldown = 3000;
-        private const int DashDuration = 400;
-        private const double DashSpeedMultiplier = 2.5;
+        private const int DashCooldown = 3500;
+        private const int DashDuration = 350;
+        private const double DashSpeedMultiplier = 2.0;
 
 
         public Enemy(double x, double y)
@@ -124,7 +124,10 @@ namespace SpaceShoot
             }
 
             ChangeDirection();
+
             lastDirectionChange = DateTime.Now;
+            lastDashTime = DateTime.Now;
+            lastTargetUpdate = DateTime.Now;
         }
 
 
