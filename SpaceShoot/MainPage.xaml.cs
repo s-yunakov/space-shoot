@@ -799,35 +799,37 @@ namespace SpaceShoot
 
                 var secondShockwave = new Border
                 {
-                    Stroke = Colors.LightSkyBlue,
-                    StrokeThickness = 2,
+                    Stroke = Colors.Aqua,
+                    StrokeThickness = 3,
                     BackgroundColor = Colors.Transparent,
-                    WidthRequest = startSize,
-                    HeightRequest = startSize,
+                    WidthRequest = startSize * 1.4,
+                    HeightRequest = startSize * 1.4,
                     StrokeShape = new RoundRectangle
                     {
-                        CornerRadius = (float)(startSize / 2)
+                        CornerRadius = (float)(startSize * 0.7)
                     },
-                    Opacity = 0.6,
+                    Opacity = 0.95,
                     InputTransparent = true,
                     ZIndex = -1
                 };
 
                 GameCanvas.Children.Add(secondShockwave);
 
+                double secondSize = startSize * 1.4;
+
                 AbsoluteLayout.SetLayoutBounds(
                     secondShockwave,
                     new Rect(
-                        centerX - startSize / 2,
-                        centerY - startSize / 2,
-                        startSize,
-                        startSize));
+                        centerX - secondSize / 2,
+                        centerY - secondSize / 2,
+                        secondSize,
+                        secondSize));
 
-                await Task.Delay(80);
+                await Task.Delay(140);
 
                 var secondAnimation = Task.WhenAll(
-                    secondShockwave.FadeTo(0, 400, Easing.CubicOut),
-                    secondShockwave.ScaleTo(2.5, 400, Easing.CubicOut)
+                    secondShockwave.FadeTo(0, 550, Easing.CubicOut),
+                    secondShockwave.ScaleTo(3.2, 550, Easing.CubicOut)
                 );
 
                 await Task.WhenAll(firstAnimation, secondAnimation);
