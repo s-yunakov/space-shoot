@@ -870,6 +870,32 @@ namespace SpaceShoot
             fastEnemyGlows[enemy] = glow;
         }
 
+        private async Task AnimateFastEnemyGlow(Border glow)
+        {
+            try
+            {
+                while (isGameRunning && GameCanvas.Children.Contains(glow))
+                {
+                    if (isGamePaused)
+                    {
+                        await Task.Delay(100);
+                        continue;
+                    }
+
+                    await glow.FadeTo(0.3, 300, Easing.SinInOut);
+
+                    if (!GameCanvas.Children.Contains(glow))
+                        break;
+
+                    await glow.FadeTo(0.8, 300, Easing.SinInOut);
+                }
+            }
+            catch (Exception)
+            {
+                // Ignore animation errors if the glow is removed.
+            }
+        }
+
         private async Task AnimateFastEnemy(View enemyVisual)
         {
             try
