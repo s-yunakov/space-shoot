@@ -7,6 +7,7 @@ namespace SpaceShoot
         private Player player;
         private List<Enemy> enemies = new();
         private Dictionary<Enemy, Border> fastEnemyGlows = new();
+        private HashSet<Enemy> animatingFastEnemyGlows = new();
         private List<Bullet> bullets = new();
         private List<PowerUp> powerUps = new();
         private Dictionary<Enemy, BoxView> enemyHealthBars = new();
@@ -292,6 +293,8 @@ namespace SpaceShoot
                         enemies[i].Visual.Scale = 1.25;
 
                         CreateFastEnemyGlow(enemies[i]);
+
+                        _ = AnimateFastEnemyGlow(enemies[i], fastEnemyGlows[enemies[i]]);
 
                         var glow = fastEnemyGlows[enemies[i]];
                         var enemyBounds = AbsoluteLayout.GetLayoutBounds(enemies[i].Visual);
@@ -870,11 +873,16 @@ namespace SpaceShoot
             fastEnemyGlows[enemy] = glow;
         }
 
-        private async Task AnimateFastEnemyGlow(Border glow)
+        private async Task AnimateFastEnemyGlow(Enemy enemy, Border glow)
         {
+            if (!animatingFastEnemyGlows.Add(enemy))
+                return;
+
             try
             {
-                while (isGameRunning && GameCanvas.Children.Contains(glow))
+                while (isGameRunning &&
+                       GameCanvas.Children.Contains(glow) &&
+                       fastEnemyGlows.ContainsKey(enemy))
                 {
                     if (isGamePaused)
                     {
@@ -892,7 +900,11 @@ namespace SpaceShoot
             }
             catch (Exception)
             {
-                // Ignore animation errors if the glow is removed.
+                // Ignore animation errors.
+            }
+            finally
+            {
+                animatingFastEnemyGlows.Remove(enemy);
             }
         }
 
