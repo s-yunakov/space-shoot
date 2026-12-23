@@ -316,8 +316,11 @@ namespace SpaceShoot
 
                         if (fastEnemyGlows.TryGetValue(enemies[i], out var glow))
                         {
+                            glow.CancelAnimations();
+
                             GameCanvas.Children.Remove(glow);
                             fastEnemyGlows.Remove(enemies[i]);
+                            animatingFastEnemyGlows.Remove(enemies[i]);
                         }
                     }
                 }
