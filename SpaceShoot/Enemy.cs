@@ -21,6 +21,7 @@ namespace SpaceShoot
         public Image Visual { get; private set; }
         public int Health { get; set; }
         public bool IsDashing => isDashing;
+        public bool DashJustStarted { get; private set; }
         public bool DashJustEnded { get; private set; }
         public int MaxHealth { get; private set; }
         public int ScoreValue { get; private set; }
@@ -203,6 +204,7 @@ namespace SpaceShoot
                 return;
 
             DashJustEnded = false;
+            DashJustStarted = false;
 
             DateTime now = DateTime.Now;
 
@@ -227,6 +229,8 @@ namespace SpaceShoot
                 (now - lastDashTime).TotalMilliseconds >= DashCooldown)
             {
                 isDashing = true;
+                DashJustStarted = true;
+
                 lastDashTime = now;
                 dashEndTime = now.AddMilliseconds(DashDuration);
 
