@@ -757,6 +757,19 @@ namespace SpaceShoot
             }
         }
 
+        private async Task AnimateDashStart(View enemyVisual)
+        {
+            try
+            {
+                await enemyVisual.ScaleTo(1.5, 120, Easing.CubicOut);
+                await enemyVisual.ScaleTo(1.25, 180, Easing.CubicIn);
+            }
+            catch (Exception)
+            {
+                // Ignore animation errors if the enemy is removed.
+            }
+        }
+
         private async Task AnimateDashEnd(View enemyVisual)
         {
             try
