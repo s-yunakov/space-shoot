@@ -361,6 +361,15 @@ namespace SpaceShoot
                     double explosionY = enemies[i].Y;
                     double explosionSize = enemies[i].Size;
 
+                    if (fastEnemyGlows.TryGetValue(enemies[i], out var glow))
+                    {
+                        glow.CancelAnimations();
+
+                        GameCanvas.Children.Remove(glow);
+                        fastEnemyGlows.Remove(enemies[i]);
+                        animatingFastEnemyGlows.Remove(enemies[i]);
+                    }
+
                     enemies.RemoveAt(i);
 
                     _ = CreateExplosion(
