@@ -287,14 +287,19 @@ namespace SpaceShoot
                     enemies[i].UpdateChase(player.X, player.Y);
                     enemies[i].UpdateDash();
 
+                    if (enemies[i].DashJustStarted)
+                    {
+                        _ = AnimateDashStart(enemies[i].Visual);
+                    }
+
                     if (enemies[i].IsDashing)
                     {
                         enemies[i].Visual.Opacity = 1.0;
-                        enemies[i].Visual.Scale = 1.25;
+
 
                         CreateFastEnemyGlow(enemies[i]);
 
-                        _ = AnimateFastEnemyGlow(enemies[i], fastEnemyGlows[enemies[i]]);
+                        //_ = AnimateFastEnemyGlow(enemies[i], fastEnemyGlows[enemies[i]]);
 
                         var glow = fastEnemyGlows[enemies[i]];
                         var enemyBounds = AbsoluteLayout.GetLayoutBounds(enemies[i].Visual);
@@ -392,6 +397,15 @@ namespace SpaceShoot
                         enemies[i].Y,
                         enemies[i].Size))
                 {
+                    if (fastEnemyGlows.TryGetValue(enemies[i], out var glow))
+                    {
+                        glow.CancelAnimations();
+
+                        GameCanvas.Children.Remove(glow);
+                        fastEnemyGlows.Remove(enemies[i]);
+                        animatingFastEnemyGlows.Remove(enemies[i]);
+                    }
+
                     GameCanvas.Children.Remove(enemies[i].Visual);
                     enemies.RemoveAt(i);
 
