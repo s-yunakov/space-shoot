@@ -304,7 +304,7 @@ namespace SpaceShoot
                         var glow = fastEnemyGlows[enemies[i]];
                         var enemyBounds = AbsoluteLayout.GetLayoutBounds(enemies[i].Visual);
 
-                        double glowSize = enemies[i].Size * 1.8;
+                        double glowSize = enemies[i].Size * 2.0;
 
                         AbsoluteLayout.SetLayoutBounds(
                             glow,
@@ -897,8 +897,8 @@ namespace SpaceShoot
                 Stroke = Colors.DeepSkyBlue,
                 StrokeThickness = 4,
                 BackgroundColor = Colors.Transparent,
-                WidthRequest = enemy.Size * 1.8,
-                HeightRequest = enemy.Size * 1.8,
+                WidthRequest = enemy.Size * 2.0,
+                HeightRequest = enemy.Size * 2.0,
                 StrokeShape = new RoundRectangle
                 {
                     CornerRadius = (float)(enemy.Size * 0.9)
@@ -911,7 +911,7 @@ namespace SpaceShoot
             GameCanvas.Children.Add(glow);
             fastEnemyGlows[enemy] = glow;
 
-            _ = glow.FadeTo(0.7, 250, Easing.CubicOut);
+            _ = glow.FadeTo(0.9, 250, Easing.CubicOut);
         }
 
         private async Task AnimateFastEnemyGlow(Enemy enemy, Border glow)
