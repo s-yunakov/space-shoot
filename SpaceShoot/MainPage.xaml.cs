@@ -903,13 +903,15 @@ namespace SpaceShoot
                 {
                     CornerRadius = (float)(enemy.Size * 0.9)
                 },
-                Opacity = 0.7,
+                Opacity = 0,
                 InputTransparent = true,
                 ZIndex = -1
             };
 
             GameCanvas.Children.Add(glow);
             fastEnemyGlows[enemy] = glow;
+
+            _ = glow.FadeTo(0.7, 250, Easing.CubicOut);
         }
 
         private async Task AnimateFastEnemyGlow(Enemy enemy, Border glow)
