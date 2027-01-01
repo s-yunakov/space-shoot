@@ -7,6 +7,7 @@ namespace SpaceShoot
         private Player player;
         private List<Enemy> enemies = new();
         private Dictionary<Enemy, Border> fastEnemyGlows = new();
+        private Dictionary<Enemy, double> fastEnemyGlowPhases = new();
         private HashSet<Enemy> animatingFastEnemyGlows = new();
         private List<Bullet> bullets = new();
         private List<PowerUp> powerUps = new();
@@ -291,6 +292,20 @@ namespace SpaceShoot
                     {
                         _ = AnimateDashStart(enemies[i].Visual);
                     }
+                    else
+                    {
+                        enemies[i].Visual.Opacity = 0.75;
+                        enemies[i].Visual.Scale = 1.0;
+
+                        if (fastEnemyGlows.TryGetValue(enemies[i], out var glow))
+                        {
+                            glow.CancelAnimations();
+
+                            GameCanvas.Children.Remove(glow);
+                            fastEnemyGlows.Remove(enemies[i]);
+                            animatingFastEnemyGlows.Remove(enemies[i]);
+                        }
+                    }
 
                     if (enemies[i].IsDashing)
                     {
@@ -313,6 +328,19 @@ namespace SpaceShoot
                                 enemyBounds.Y + enemyBounds.Height / 2 - glowSize / 2,
                                 glowSize,
                                 glowSize));
+
+                        if (!fastEnemyGlowPhases.ContainsKey(enemies[i]))
+{
+    fastEnemyGlowPhases[enemies[i]] = 0;
+}
+
+double phase = fastEnemyGlowPhases[enemies[i]];
+
+double pulse = 1.0 + 0.15 * Math.Sin(phase);
+
+glow.Scale = pulse;
+
+fastEnemyGlowPhases[enemies[i]] = phase + 0.15;
                     }
                     else
                     {
